@@ -1,0 +1,62 @@
+<canvas id='webgl-canvas'></canvas>
+
+<button type='button' id='colors-btn' > Random colors </button>
+
+<style>
+  body {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .hero {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #webgl-canvas {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+  }
+
+  button {
+    font-family: 'Montserrat', serif;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    border: 1px solid grey;
+    padding: 4px 8px;
+    position: absolute;
+    left: 2vmax;
+    bottom: 2vmax;
+    /* si en el futuro quiero usarlo, lo descomento */
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import Grid1Background from '@/utils/grid1.cdn.min.js';
+  // import Grid1Background from 'https://cdn.jsdelivr.net/npm/threejs-components@0.0.16/build/backgrounds/grid1.cdn.min.js';
+
+  const bg = Grid1Background(document.getElementById('webgl-canvas'));
+
+  const button1 = document.getElementById('colors-btn');
+  button1.addEventListener('click', () => {
+    bg.grid.setColors([
+      0xffffff * Math.random(),
+      0xffffff * Math.random(),
+      0xffffff * Math.random()
+    ]);
+    bg.grid.light1.color.set(0xffffff * Math.random());
+    bg.grid.light1.intensity = 500 + Math.random() * 1000;
+    bg.grid.light2.color.set(0xffffff * Math.random());
+    bg.grid.light2.intensity = 250 + Math.random() * 250;
+  });
+</script>
